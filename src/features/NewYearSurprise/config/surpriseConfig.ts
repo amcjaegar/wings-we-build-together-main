@@ -13,7 +13,7 @@ lines: [
 
 First of all, I just want to say thank you. Thank you for your love, understanding and most especially, for being patient with me. 😁🙏🥰
 
-Loovee, this is going to be a long journey. There will be more challenges for us to face.. but kaya natin yan as long as may TAYO. Diba diba dibaaa?
+Loovee, this is going to be a long journey. There will be more challenges for us to face.. but kaya natin yan as long as may "Natin". Diba diba dibaaa?
 
 Loovee, we might face challenges and struggles along the way, but always remember that your MAN will always be here for you.
 
