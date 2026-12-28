@@ -11,10 +11,12 @@ export const bookConfig: BookConfig = {
   coverMessage:
     'a collection of words\nwritten for her as each month passed.',
 
-  // Drop your real photo at public/assets/images/cover-photo.jpg.
-  // Until it exists, the placeholder is shown.
+  // Drop your real photo at public/assets/images/cover-photo.jpg
+  // and change the src below back to '/assets/images/cover-photo.jpg'.
+  // Until then we use the placeholder so the cover always renders
+  // (some browsers/webviews never fire onError, which would leave it blank).
   coverPhoto: {
-    src: '/assets/images/cover-photo.jpg',
+    src: '/assets/images/cover-photo-placeholder.jpg',
     fallback: '/assets/images/cover-photo-placeholder.jpg',
   },
 
