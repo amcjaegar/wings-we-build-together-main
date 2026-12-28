@@ -115,7 +115,7 @@ export const chapters: Chapter[] = [
    * ------------------------------------------------------------- */
   {
     id: 'month-03',
-    label: 'The Third Month',
+    label: 'The Second Month',
     month: 3,
     date: '2026-12-29',
     pages: [
