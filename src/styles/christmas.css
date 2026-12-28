@@ -1,0 +1,70 @@
+/* ==========================================================
+   CHRISTMAS — ambience layered over the book. Delete this import
+   (and the Snowfall / ChristmasTrim elements) after the season.
+   Pages, cover, type and page turns are not restyled.
+   ========================================================== */
+
+.app.christmas {
+  background:
+    radial-gradient(120% 90% at 50% 8%, #1f4a35 0%, rgba(31, 74, 53, 0) 62%),
+    radial-gradient(90% 70% at 85% 95%, rgba(128, 42, 42, 0.38) 0%, rgba(128, 42, 42, 0) 62%),
+    linear-gradient(180deg, #0b2117 0%, #081a12 55%, #06130d 100%);
+}
+.christmas .bg-vignette {
+  background: radial-gradient(ellipse at center, transparent 48%, rgba(2, 10, 6, 0.72) 100%);
+}
+
+/* behind the book (z 3) and every control */
+.snowfall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 2s ease;
+}
+.snowfall.leaving { opacity: 0; }
+
+.christmas .dock-btn,
+.christmas .volume-pop { background: rgba(10, 32, 22, 0.7); }
+.christmas .open-btn { background: linear-gradient(180deg, #8d3033, #571a1e); }
+.christmas .clasp,
+.christmas .mode-single .clasp { background: radial-gradient(circle at 35% 30%, #2f6449, #0b2418); }
+.christmas .nav-caption,
+.christmas .bm-tag { background: rgba(10, 34, 23, 0.95); }
+
+/* ---------- trim: every piece is anchored OUTSIDE an edge of the book ---------- */
+.xmas-trim {
+  --t: clamp(20px, calc(var(--pw) * 0.08), 38px);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: width var(--cover-ms) var(--ease-book);
+}
+.trim { position: absolute; display: block; width: var(--t); line-height: 0; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)); }
+.trim svg { width: 100%; height: auto; }
+
+.holly-tl { right: calc(100% - var(--t) * 0.2); bottom: calc(100% - var(--t) * 0.2); }
+.holly-br { left: calc(100% - var(--t) * 0.2); top: calc(100% - var(--t) * 0.2); rotate: 180deg; }
+.reindeer { right: 14%; bottom: 100%; width: calc(var(--t) * 0.75); }
+.stocking { left: 7%; top: 100%; width: calc(var(--t) * 0.6); }
+.bauble { right: 9%; top: 100%; width: calc(var(--t) * 0.45); }
+.star { width: calc(var(--t) * 0.3); animation: trim-glint 4s ease-in-out infinite alternate; }
+.s1 { left: 22%; bottom: calc(100% + 8px); }
+.s2 { left: calc(100% + 10px); top: 22%; animation-delay: -2s; }
+.flake { width: calc(var(--t) * 0.36); opacity: 0.75; }
+.f1 { right: calc(100% + 10px); top: 27%; }
+.f2 { right: calc(100% + 16px); top: 76%; }
+@keyframes trim-glint { from { opacity: 0.55; } }
+
+/* phones have only a thin margin beside the book */
+.mode-single .reindeer { right: auto; left: 30%; }
+.mode-single .s2 { left: calc(100% + 3px); }
+.mode-single .f1 { right: calc(100% + 3px); }
+.mode-single .f2 { right: calc(100% + 4px); }
+
+html.reduced-motion .star { animation: none; }

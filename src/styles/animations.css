@@ -1,0 +1,96 @@
+/* ==========================================================
+   ANIMATIONS — ambience, ribbon
+   ========================================================== */
+
+@keyframes twinkle {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@keyframes candle {
+  0% { opacity: 0.75; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; }
+  100% { opacity: 0.85; transform: translateX(-50%) scale(1.05); }
+}
+
+@keyframes aura {
+  from { opacity: 0.7; transform: translate(-50%, -50%) scale(0.97); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 0.9; transform: scale(1.05); }
+}
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes sheen {
+  0% { background-position: 130% 0; }
+  60%, 100% { background-position: -130% 0; }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-120%); }
+  45%, 100% { transform: translateX(120%); }
+}
+
+@keyframes openPulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(244, 225, 161, 0.08), 0 0 22px rgba(217, 178, 95, 0.32), inset 0 1px 0 rgba(255, 240, 200, 0.3); }
+  50% { box-shadow: 0 0 0 7px rgba(244, 225, 161, 0.05), 0 0 38px rgba(244, 205, 120, 0.55), inset 0 1px 0 rgba(255, 240, 200, 0.3); }
+}
+
+@keyframes closePulse {
+  0%, 100% { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(244, 225, 161, 0.5), 0 0 0 0 rgba(244, 205, 120, 0.5); }
+  50% { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(244, 225, 161, 0.9), 0 0 0 10px rgba(244, 205, 120, 0); }
+}
+
+@keyframes paperShade {
+  0% { opacity: 0; }
+  45% { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+
+@keyframes glowSwell {
+  from { transform: scale(0.96); opacity: 0.8; }
+  to { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes ribbonDrop {
+  0% { opacity: 0; transform: translateY(-46px) scaleY(0.6); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+@keyframes ribbonSway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+/* ---------- reduced motion: calm, still, and fully usable ---------- */
+
+html.reduced-motion .bg-stars,
+html.reduced-motion .bg-glow,
+html.reduced-motion .book-aura,
+html.reduced-motion .cover-sheen,
+html.reduced-motion .open-btn,
+html.reduced-motion .open-btn::after,
+html.reduced-motion .nav-btn.is-close .clasp,
+html.reduced-motion .closed-glow,
+html.reduced-motion .loading-feather {
+  animation: none !important;
+}
+
+html.reduced-motion .bookmark {
+  animation: ribbonDrop 0.4s ease forwards !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.reduced-motion) .bg-stars,
+  html:not(.reduced-motion) .bg-glow {
+    animation: none;
+  }
+}
