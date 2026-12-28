@@ -43,7 +43,7 @@ Im looking forward to spending a lifetime with you.
 
 Advance Happy New Year my love!
 
-Lets start 2027 together hmkay? Nang may TAYO. ❤️`,
+Lets end 2026 with ikaw at ako and lets start 2027 together hmkay?❤️❤️❤️`,
   'I LOVE YOU',
   '12/29/2026',
 ],
