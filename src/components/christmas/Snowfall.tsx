@@ -81,7 +81,8 @@ export function Snowfall({ reduced }: { reduced: boolean }) {
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // touch devices: soft particles do not need a high-resolution canvas
+    const dpr = window.matchMedia('(pointer: coarse)').matches ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = w * dpr;

@@ -51,7 +51,8 @@ export function ParticleField({ variant, reduced, focusRef, burstKey = 0 }: Prop
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext('2d')!;
     const sprite = makeDustSprite();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // touch devices: soft particles do not need a high-resolution canvas
+    const dpr = window.matchMedia('(pointer: coarse)').matches ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     let w = 0;
     let h = 0;
     let raf = 0;

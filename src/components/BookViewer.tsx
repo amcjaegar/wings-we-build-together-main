@@ -264,11 +264,14 @@ export function BookViewer({ pages, layout, reduced, audio, resetKey, frameRef, 
                 const z = turn ? 1000 : flipped ? i : N - i;
                 const frontVisible = i === f;
                 const backVisible = mode === 'spread' && i === f - 1;
+                // Phones run out of graphics memory if every page is its own 3D layer,
+                // so only the pages around the open one (and any mid-turn) are drawn.
+                const near = (i >= f - 2 && i <= f + 1) || Boolean(turn);
                 return (
                   <div
                     key={i}
                     className={`leaf ${flipped ? 'flipped' : ''} ${turn ? `turning ${turn}` : ''} ${i === 0 || i === N - 1 ? 'is-cover' : ''}`}
-                    style={{ zIndex: z, '--dur': `${durOf(i)}ms` } as CSSProperties}
+                    style={{ zIndex: z, display: near ? undefined : 'none', '--dur': `${durOf(i)}ms` } as CSSProperties}
                   >
                     <div className={`face front ${leaf.board ? 'board' : ''}`} aria-hidden={!frontVisible}>
                       {leaf.front}

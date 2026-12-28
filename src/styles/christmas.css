@@ -68,3 +68,14 @@
 .mode-single .f2 { right: calc(100% + 4px); }
 
 html.reduced-motion .star { animation: none; }
+
+/* Phones: drop the blur effects, which cost a lot of graphics memory.
+   The glows are already soft gradients, so they look almost the same. */
+@media (pointer: coarse) {
+  .book-aura,
+  .book-shadow { filter: none; }
+  .book-lift { will-change: auto; }
+  .dock-btn,
+  .volume-pop { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .trim { filter: none; }
+}

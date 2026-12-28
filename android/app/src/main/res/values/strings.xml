@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">The Wings We Build Together</string>
+    <string name="title_activity_main">The Wings We Build Together</string>
+    <string name="package_name">com.andree.wings</string>
+    <string name="custom_url_scheme">com.andree.wings</string>
+</resources>
